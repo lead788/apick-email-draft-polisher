@@ -1,0 +1,32 @@
+{
+  "id": "apick-email-draft-polisher",
+  "bin": "email-draft-polisher",
+  "title": "이메일 초안 다듬기",
+  "description": "업무 이메일 초안을 정중하고 읽기 쉬운 문장으로 다듬습니다.",
+  "usage": "<텍스트 파일|-> --yes",
+  "input": {
+    "type": "text",
+    "normalize": "text"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/llm/text_polish",
+      "params": {
+        "text": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "다듬은 문장",
+      "path": [
+        "polished",
+        "result",
+        "text"
+      ]
+    }
+  ],
+  "highCost": true
+}

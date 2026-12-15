@@ -1,0 +1,28 @@
+{
+  "sampleKind": "text",
+  "sampleFile": "sample.txt",
+  "sampleText": "안녕하세요 내일 회의 시간이 변경되었읍니다 확인 부탁",
+  "sampleOptions": {},
+  "mock": {
+    "/rest/llm/text_polish": {
+      "polished": "안녕하세요. 내일 회의 시간이 변경되었으니 확인 부탁드립니다.",
+      "cost": 100
+    }
+  },
+  "expect": {
+    "다듬은 문장": "안녕하세요. 내일 회의 시간이 변경되었으니 확인 부탁드립니다."
+  },
+  "expectedRows": [
+    {
+      "입력값": "안녕하세요 내일 회의 시간이 변경되었읍니다 확인 부탁",
+      "다듬은 문장": "안녕하세요. 내일 회의 시간이 변경되었으니 확인 부탁드립니다.",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/llm/text_polish"
+  ],
+  "expectedFirstParams": {
+    "text": "안녕하세요 내일 회의 시간이 변경되었읍니다 확인 부탁"
+  }
+}
